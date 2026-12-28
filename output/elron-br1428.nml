@@ -1,0 +1,141 @@
+grf {
+    grfid : "EL\01\01";
+    name : string(STR_GRF_NAME);
+    desc : string(STR_GRF_DESCRIPTION);
+    version: 1;
+    min_compatible_version: 0;
+}
+template tmpl_purchase() {
+    [237, 35, 118, 13, -16, -7]
+}
+template tmpl_32(x,y,xrel1,xrel2,xrel3,xrel4,xrel5,xrel6,xrel7,xrel8,yrel1,yrel2,yrel3,yrel4,yrel5,yrel6,yrel7,yrel8) {
+    [x, y, 10, 28, -4+xrel1, -15+yrel1]
+    [x+20, y, 26, 28, -15+xrel2, -19+yrel2]
+    [x+50, y, 36, 28, -18+xrel3, -22+yrel3]
+    [x+90, y, 26, 28, -8+xrel4, -18+yrel4]
+    [x+120, y, 10, 28, -4+xrel5, -15+yrel5]
+    [x+140, y, 26, 28, -15+xrel6, -19+yrel6]
+    [x+170, y, 36, 28, -18+xrel7, -22+yrel7]
+    [x+210, y, 26, 28, -8+xrel8, -18+yrel8]
+}
+template tmpl_32_mirrored(x,y,xrel1,xrel2,xrel3,xrel4,xrel5,xrel6,xrel7,xrel8,yrel1,yrel2,yrel3,yrel4,yrel5,yrel6,yrel7,yrel8) {
+    [x+120, y, 10, 28, -4+xrel5, -15+yrel5]
+    [x+140, y, 26, 28, -15+xrel6, -19+yrel6]
+    [x+170, y, 36, 28, -18+xrel7, -22+yrel7]
+    [x+210, y, 26, 28, -8+xrel8, -18+yrel8]
+    [x, y, 10, 28, -4+xrel1, -15+yrel1]
+    [x+20, y, 26, 28, -15+xrel2, -19+yrel2]
+    [x+50, y, 36, 28, -18+xrel3, -22+yrel3]
+    [x+90, y, 26, 28, -8+xrel4, -18+yrel4]
+}
+template tmpl_32_4(x,y,xrel1,xrel2,xrel3,xrel4,yrel1,yrel2,yrel3,yrel4) {
+    [x, y, 10, 28, -4+xrel1, -15+yrel1]
+    [x+20, y, 26, 28, -15+xrel2, -19+yrel2]
+    [x+50, y, 36, 28, -18+xrel3, -22+yrel3]
+    [x+90, y, 26, 28, -8+xrel4, -18+yrel4]
+}
+template tmpl_32_short(x,y) {
+    tmpl_32(x, y, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0)
+}
+template tmpl_32_4_short(x,y) {
+    tmpl_32_4(x, y, 0,0,0,0, 0,0,0,0)
+}
+template tmpl_28(x,y,xrel1,xrel2,xrel3,xrel4,xrel5,xrel6,xrel7,xrel8,yrel1,yrel2,yrel3,yrel4,yrel5,yrel6,yrel7,yrel8) {
+    [x, y, 10, 28, -4+xrel1, -15+yrel1]
+    [x+20, y, 26, 28, -15+xrel2, -19+yrel2]
+    [x+50, y, 36, 28, -18+xrel3, -22+yrel3]
+    [x+90, y, 26, 28, -8+xrel4, -18+yrel4]
+    [x+120, y, 10, 28, -4+xrel5, -15+yrel5]
+    [x+140, y, 26, 28, -15+xrel6, -19+yrel6]
+    [x+170, y, 36, 28, -18+xrel7, -22+yrel7]
+    [x+210, y, 26, 28, -8+xrel8, -18+yrel8]
+}
+template tmpl_28_short(x,y) {
+    tmpl_28(x, y, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0)
+}
+spriteset(gr_br1428_front, "gfx/br1428_elron.png"){tmpl_32(0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)}
+spriteset(gr_br1428_middle, "gfx/br1428_elron.png"){tmpl_32(0,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)}
+spriteset(gr_br1428_rear, "gfx/br1428_elron.png"){tmpl_32(0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)}
+spriteset(gr_br1428_middle_reversed, "gfx/br1428_elron.png"){tmpl_32(50,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)}
+spriteset(gr_br1428_purchase, "gfx/br1428_elron.png"){tmpl_purchase()}
+switch(FEAT_TRAINS, SELF, sw_br1428_articulated_parts, extra_callback_info1) {
+    4: CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+    br1428;
+}
+switch(FEAT_TRAINS, SELF, sw_br1428_wagon_attach, vehicle_type_id) {
+    br1428: CB_RESULT_ATTACH_ALLOW;
+    CB_RESULT_ATTACH_DISALLOW;
+}
+switch(FEAT_TRAINS, SELF, sw_br1428_gr_reversed, position_in_consist_from_end % 4) {
+    0: gr_br1428_rear;
+    1..2: gr_br1428_middle;
+    3: gr_br1428_front;
+}
+switch(FEAT_TRAINS, SELF, sw_br1428_gr_not_reversed, position_in_consist % 4) {
+    0: gr_br1428_front;
+    1..2: gr_br1428_middle;
+    3: gr_br1428_rear;
+}
+switch(FEAT_TRAINS, PARENT, sw_br1428_gr, vehicle_is_reversed) {
+    1: sw_br1428_gr_reversed;
+    sw_br1428_gr_not_reversed;
+}
+switch(FEAT_TRAINS, SELF, sw_br1428_ve_reversed_other, position_in_consist % 2) {
+    0: visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 1, ENABLE_WAGON_POWER);
+    visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 1, DISABLE_WAGON_POWER);
+}
+switch(FEAT_TRAINS, SELF ,sw_br1428_ve_reversed, position_in_consist) {
+    4: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 1, ENABLE_WAGON_POWER);
+    sw_br1428_ve_reversed_other;
+}
+switch(FEAT_TRAINS, SELF, sw_br1428_ve_not_reversed_other, position_in_consist % 2) {
+    0: visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 1, ENABLE_WAGON_POWER);
+    visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 1, DISABLE_WAGON_POWER);
+}
+switch(FEAT_TRAINS, SELF, sw_br1428_ve_not_reversed, position_in_consist) {
+    4: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 1, ENABLE_WAGON_POWER);
+    sw_br1428_ve_not_reversed_other;
+}
+switch(FEAT_TRAINS, SELF, sw_br1428_ve, vehicle_is_reversed) {
+    1: sw_br1428_ve_reversed;
+    sw_br1428_ve_not_reversed;
+}
+switch(FEAT_TRAINS, SELF, sw_br1428_capacity, position_in_consist % 4) {
+    0: 66;
+    1: 66;
+    2: 65;
+    65;
+}
+item (FEAT_TRAINS, br1428, 1428) {
+    property {
+        sprite_id: SPRITE_ID_NEW_TRAIN;
+        name: string(STR_BR1428_NAME);
+        climates_available: ALL_CLIMATES;
+        introduction_date: date(2013, 7, 1);
+        model_life: VEHICLE_NEVER_EXPIRES;
+        loading_speed: 18;
+        speed: 160 km/h;
+        vehicle_life: 40;
+        dual_headed: 0;
+        cost_factor: 72;
+        running_cost_factor: 125;
+        running_cost_base: RUNNING_COST_ELECTRIC;
+        engine_class: ENGINE_CLASS_ELECTRIC;
+        track_type: ELRL;
+        power: 3000 kW;
+        cargo_capacity: 66;
+        length: 8;
+        weight: 159 tons;
+        tractive_effort_coefficient: 0.3;
+        cargo_allow_refit: [];
+    }
+    graphics {
+        articulated_part: sw_br1428_articulated_parts;
+        default: sw_br1428_gr;
+        purchase: gr_br1428_purchase;
+        can_attach_wagon: sw_br1428_wagon_attach;
+        visual_effect_and_powered: sw_br1428_ve;
+        additional_text: string(STR_BR1428_ADDITIONAL_TEXT);
+        cargo_capacity: sw_br1428_capacity;
+    }
+}
