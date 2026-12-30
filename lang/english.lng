@@ -6,10 +6,15 @@ STR_GRF_ESTONIAN_TRAINSET        :{TITLE} {VERSION}
 STR_GRF_ET_DESCRIPTION :{ORANGE}{TITLE} contains trains used in Estonia through the years of 1940 - present.{}{BLACK}Code and graphics developed by timelezz.{}{}{}License: GPL v2
 
 # vehicle names
-STR_NAME_D1					:D1 (Diesel)
-STR_NAME_DR1A				:DR1A (Diesel)
-STR_NAME_ER2				:ER2 (Electric)
-STR_NAME_ER2T				:ER2T (Electric)
-STR_NAME_STADLER_FLIRT_EMU  :Stadler FLIRT EMU (Electric)
-STR_NAME_STADLER_FLIRT_DMU  :Stadler FLIRT DMU (Diesel)
-STR_NAME_SKODA_21EV  	    :Škoda 21Ev (Electric)
+STR_NAME_D1					    :D1 (Diesel)
+STR_NAME_DR1A		    		:DR1A (Diesel)
+STR_NAME_ER2			    	:ER2 (Electric)
+STR_NAME_ER2T			    	:ER2T (Electric)
+
+STR_NAME_STADLER_FLIRT_CL1400   :Stadler FLIRT CL1400 (Electric)
+STR_NAME_STADLER_FLIRT_CL1300   :Stadler FLIRT CL1300 (Electric)
+STR_NAME_STADLER_FLIRT_CL2400   :Stadler FLIRT CL2400 (Diesel)
+STR_NAME_STADLER_FLIRT_CL2300   :Stadler FLIRT CL2300 (Diesel)
+STR_NAME_STADLER_FLIRT_CL2200   :Stadler FLIRT CL2200 (Diesel)
+
+STR_NAME_SKODA_21EV  	        :Skoda 21Ev (Electric)

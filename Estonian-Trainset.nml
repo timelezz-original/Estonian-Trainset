@@ -3,12 +3,12 @@ grf {
 		grfid: "MT\01\01";
 		name: string(STR_GRF_ESTONIAN_TRAINSET);
 		desc: string(STR_GRF_ET_DESCRIPTION);
-		version: 0;
+		version: 1;
 		min_compatible_version: 0;
 }
 
 railtypetable {
-    RAIL, ELRL
+    ELRL
 }
 
 /* Basic template for 4 vehicle views */                                  // in this section i have 4 different templates, but i need only one
@@ -52,28 +52,28 @@ spriteset (set_stadler_flirt_dmu_invisible,     "gfx/stadler_flirt_dmu_front.png
 item(FEAT_TRAINS, item_stadler_flirt_dmu) {
     // Define properties first, make sure to set all of them
     property {
-        name:                         string(STR_NAME_STADLER_FLIRT_DMU);
+        name:                         string(STR_NAME_STADLER_FLIRT_EMU);
         // not available in toyland:
         climates_available:           bitmask(CLIMATE_TEMPERATE, CLIMATE_ARCTIC, CLIMATE_TROPICAL); 
-        introduction_date:            date(2014, 01, 01);
+        introduction_date:            date(2013, 07, 08);   // 1309 - Berta
         model_life:                   VEHICLE_NEVER_EXPIRES;
-        vehicle_life:                 25;
-        reliability_decay:            20;
+        vehicle_life:                 30;
+        reliability_decay:            20;                                                                           // check meaning
         refittable_cargo_classes:     bitmask(CC_PASSENGERS);
         non_refittable_cargo_classes: bitmask();
         // refitting is done via cargo classes only, no cargo types need explicit enabling/disabling
         // It's an intercity train, loading is relatively slow:
-        loading_speed:                6; 
+        loading_speed:                6;                                                                            // same here
         cost_factor:                  45;
         running_cost_factor:          100; // Changed by callback
-        sprite_id:                    SPRITE_ID_STADLER_FLIRT_DMU;
+        sprite_id:                    SPRITE_ID_STADLER_FLIRT_EMU;
         speed:                        161 km/h; // actually 160, but there are rounding errors
         misc_flags:                   bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_MU);
         refit_cost:                   0; //refit costs don't apply to subcargo display 
-        // callback flags are not set manually
-        track_type:                   RAIL, ELRL; // from rail type table
-        ai_special_flag:              AI_FLAG_PASSENGER;
-        power:                        1040 kW; // Changed by CB
+        // callback flags are not set manually                                                                      //until here
+        track_type:                   ELRL; // from rail type table
+        ai_special_flag:              AI_FLAG_PASSENGER;                                                            //and this
+        power:                        1040 kW; // Changed by CB                                                     // real or fictional??, also grey area from here
         running_cost_base:            RUNNING_COST_ELECTRIC;
         dual_headed:                  0;
         cargo_capacity:               36; // per part, changed by callback
